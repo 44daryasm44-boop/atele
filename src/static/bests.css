@@ -194,6 +194,7 @@
   .bests h3 {
     font-size: clamp(14px, 4vw, 21px);
     margin: 12px 0 8px;
+    overflow: hidden;
     overflow-wrap: anywhere;
   }
   .bests .products p {
@@ -201,6 +202,7 @@
     line-height: 1.45;
   }
   .bests .products .spec { margin-top: 4px; }
+  .bests h3,
   .bests .descr {
     display: -webkit-box;
     -webkit-box-orient: vertical;
