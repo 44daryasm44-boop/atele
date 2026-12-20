@@ -228,10 +228,11 @@ function scrollDetails(){
   const steps=timeline.getBoundingClientRect(),progress=motion?smooth(H-steps.top,.11*H,.77*H+steps.height*.23):1;
   timeline.style.setProperty('--prog',progress);
   stops.forEach((stop,i)=>stop.classList.toggle('done',progress>=(i/4-.008)));
+  if(phone.matches)return;
   const ir=invite.getBoundingClientRect();
   if(ir.bottom>-70&&ir.top<H+70||!motion){
     const u=motion?phase(H-ir.top,0,H+ir.height)-.51:0;
-    const c=phone.matches?47:95;
+    const c=95;
     cups.forEach((img,i)=>{
       const factor=[1,-1.45,.68][i];
       img.style.transform='translate3d('+(u*c*factor*.49)+'px,'+(-u*c*factor*1.48)+'px,0) rotate('+(u*factor*23)+'deg)';

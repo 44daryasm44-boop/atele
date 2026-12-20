@@ -1,0 +1,94 @@
+/* Общая мобильная композиция «Сначала попробуйте» на двух страницах. */
+#try .choose { display: none; }
+
+@media (max-width: 720px) {
+  .first-try, #try {
+    /* В макете шириной 375 пикселей стаканчики привязаны к краям секции. */
+    --unit-cup: min(.266667vw, 1.25px);
+    display: block;
+    min-height: 0;
+    padding: calc(134 * var(--unit-cup)) 16px calc(151 * var(--unit-cup));
+    margin: 0 auto;
+    overflow: clip;
+    background: white;
+  }
+  :is(.first-try, #try) .invitation {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+  :is(.first-try, #try) h2 {
+    font: 600 calc(32 * var(--unit-cup))/1.16 Manrope, sans-serif;
+    color: #141414;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  :is(.first-try, #try) h2 em {
+    font: 400 1.125em/1.2 "Bad Script", cursive;
+    letter-spacing: 0;
+  }
+  :is(.first-try, #try) .invitation p {
+    margin: 17px auto 18px;
+    color: #625e5c;
+    font: 400 clamp(14px, 3.733vw, 16px)/1.5 Manrope, sans-serif;
+    letter-spacing: normal;
+    text-wrap: balance;
+  }
+  :is(.first-try, #try) .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+  }
+  :is(.first-try, #try) .actions > :is(.btn, .choose) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3em;
+    padding: 0;
+    font: 500 clamp(14px, 3.733vw, 16px)/1.5 Manrope, sans-serif;
+    letter-spacing: normal;
+    min-height: 0;
+    height: 52px;
+    width: 100%;
+    border-radius: 24px;
+  }
+  :is(.first-try, #try) .actions > :is(.btn, .choose)::after { content: "→"; }
+  #try .actions .btn[data-open="question"] { display: none; }
+  :is(.first-try, #try) .actions > .choose {
+    width: auto;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    color: #141414;
+  }
+  #try .cups { display: contents; }
+  :is(.first-try, #try) img {
+    position: absolute;
+    pointer-events: none;
+    filter: none;
+    transform: none !important;
+    z-index: 1;
+  }
+  :is(.first-try, #try) .cup-left {
+    width: calc(120.24 * var(--unit-cup));
+    left: calc(-47.14 * var(--unit-cup));
+    top: calc(58.86 * var(--unit-cup));
+    rotate: 23.265deg;
+  }
+  :is(.first-try, #try) .cup-right {
+    width: calc(104 * var(--unit-cup));
+    left: auto;
+    right: calc(-41.7 * var(--unit-cup));
+    top: calc(56.7 * var(--unit-cup));
+    rotate: -24.09deg;
+  }
+  :is(.first-try, #try) .cup-bottom {
+    width: calc(135 * var(--unit-cup));
+    left: calc(-27.17 * var(--unit-cup));
+    top: auto;
+    /* Высота ссылки остаётся 44px при любом масштабе фотографий. */
+    bottom: calc(44px + 30.17 * var(--unit-cup));
+    rotate: -24.35deg;
+  }
+}

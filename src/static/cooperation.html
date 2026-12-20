@@ -8,10 +8,11 @@
   <title>Сотрудничество · Кондитерское ателье</title>
   <meta name="description" content="Десерты и выпечка ручной работы для кофеен, ресторанов и сетей Нижнего Новгорода. Выберите позиции для бесплатной дегустации.">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <link rel="stylesheet" href="hero-motion.css">
 <link rel="stylesheet" href="./header.css?v=5" data-external>
-<link rel="stylesheet" href="./bests.css" data-external>
+<link rel="stylesheet" href="./bests.css?v=2" data-external>
+<link rel="stylesheet" href="./tasting.css" data-external>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -157,11 +158,23 @@
   <div id="qa"></div>
 </section>
 <section id="try" class="block">
-  <div class="cups" aria-hidden="true"><img src="img/cup1.webp" alt=""><img src="img/cup2.webp" alt=""><img src="img/cup3.webp" alt=""></div>
-  <div class="invitation"><h2>Сначала <em>попробуйте</em></h2><p>Привезём бесплатные образцы.<br>Позиции можно заранее выбрать в каталоге.</p><div class="actions"><button class="primary btn" data-open="tasting">Заказать дегустацию</button><button class="btn outline" data-open="question">Задать вопрос</button></div></div>
+  <div class="cups" aria-hidden="true">
+    <picture><source media="(max-width:720px)" srcset="img/home/vanilla.webp"><img class="cup-left" src="img/cup1.webp" alt=""></picture>
+    <picture><source media="(max-width:720px)" srcset="img/home/caramel.webp"><img class="cup-right" src="img/cup2.webp" alt=""></picture>
+    <picture><source media="(max-width:720px)" srcset="img/home/caramel.webp"><img class="cup-bottom" src="img/cup3.webp" alt=""></picture>
+  </div>
+  <div class="invitation">
+    <h2>Сначала <em>попробуйте</em></h2>
+    <p>Привезём бесплатные образцы.<br>Позиции можно заранее выбрать в каталоге.</p>
+    <div class="actions">
+      <button class="primary btn" data-open="tasting">Заказать дегустацию</button>
+      <button class="btn outline" data-open="question">Задать вопрос</button>
+      <button class="choose" data-open="catalog">Выбрать позиции</button>
+    </div>
+  </div>
 </section>
 </main>
 <div id="site-footer"></div>
 <dialog id="panel" aria-labelledby="panel-title"><div class="dialog-body"><button class="close" aria-label="Закрыть" type="button"></button><div id="panel-content"></div></div></dialog>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body></html>

@@ -342,9 +342,9 @@ blockquote{max-width:clamp(770px,67vw,1100px);margin:auto;font-size:clamp(22px,1
 .actions{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
 .cups{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .cups img{position:absolute;width:min(30vw,550px);object-fit:contain;filter:drop-shadow(0 13px 10px #4e29120b)}
-.cups img:first-child{width:min(25vw,485px);left:2%;top:0;rotate:calc(-5deg + var(--sway,0deg))}
-.cups img:nth-child(2){right:0;top:17%;rotate:calc(-12deg + var(--sway,0deg))}
-.cups img:nth-child(3){left:2%;bottom:-3%;rotate:calc(13deg + var(--sway,0deg))}
+.cups .cup-left{width:min(25vw,485px);left:2%;top:0;rotate:calc(-5deg + var(--sway,0deg))}
+.cups .cup-right{right:0;top:17%;rotate:calc(-12deg + var(--sway,0deg))}
+.cups .cup-bottom{left:2%;bottom:-3%;rotate:calc(13deg + var(--sway,0deg))}
 /* Набор и контакт */
 dialog{padding:0;color:var(--ink);width:min(550px,94vw);max-width:94vw;max-height:90svh;overscroll-behavior:contain;border:0;border-radius:22px;box-shadow:0 16px 100px #25120826}
 dialog[open]{animation:arrive .23s var(--ease)}
@@ -469,20 +469,12 @@ body:has(dialog[open]){overflow:hidden}
   #faq>div>p{margin-top:18px;margin-bottom:26px}
   #faq>div>p br{display:none}#faq>div>p a{margin-left:.3em;white-space:nowrap}
   .qa-row h3{font-size:17px}.qa-row button{padding:21px 0;gap:19px}.qa-row i{width:15px;height:15px}
-  #try{min-height:650px;padding-block:178px 210px}
-  #try h2{font-size:clamp(32px,7.4vw,48px)}
-  .invitation{width:var(--w)}.invitation p{font-size:15px;margin-top:19px}
-  .invitation .actions{gap:8px}
-  .invitation .btn{padding-inline:16px;font-size:13px}
-  .cups img:first-child{width:174px;top:0;left:2%}.cups img:nth-child(2){width:min(50vw,219px);top:auto;bottom:2%;right:0}.cups img:nth-child(3){width:min(50vw,205px);left:0;bottom:-1%}
   .dialog-body{padding:30px 20px 24px}
   .close{top:15px;right:13px}.assort-list{grid-template-columns:1fr 1fr;gap:22px 10px}.assort-list h3{font-size:15px}
   .assort-list button{padding-inline:8px;font-size:12px}
   #panel.catalog{width:95vw}
 }
 @media(max-width:370px){
-  .invitation .actions{flex-direction:column}
-  #try{min-height:680px}
   .cal-toolbar .blue{margin-inline:0;flex-basis:100%;justify-content:center}
   .conditions{font-size:10px;gap:5px}
 }
@@ -507,6 +499,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 @media(min-width:721px) and (max-width:1000px){
-  .cups img:nth-child(2){top:-1%;right:0}
-  .cups img:nth-child(3){left:0;bottom:-4%}
+  .cups .cup-right{top:-1%;right:0}
+  .cups .cup-bottom{left:0;bottom:-4%}
 }
