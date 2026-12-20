@@ -27,27 +27,6 @@
 - [Страница производства](https://44daryasm44-boop.github.io/atele/shop.html?production) собрана из React-компонентов [Production](src/app/Production.jsx) и [ProductionHero](src/app/ProductionHero.jsx). Слайды рабочего дня переключаются автоматически или нажатием на левую и правую части кадра.
 - Главная и [«Сотрудничество»](https://44daryasm44-boop.github.io/atele/cooperation.html) используют HTML-шаблоны и JavaScript из [src/static](src/static). React подключает общую шапку, подвал, набор и форму. На главной он также управляет [этапами работы](src/app/Workflow.jsx) и [подписями к упаковке](src/app/Packaging.jsx).
 
-## Запуск и сборка
-
-В GitHub Actions используется Node.js 24. В корне репозитория установите зависимости и запустите сервер разработки.
-
-```sh
-npm ci
-npm start
-```
-
-Для публикации выполните команду сборки.
-
-```sh
-npm run build
-```
-
-[Webpack](config/webpack.prod.js) формирует папку [docs](docs) с готовыми страницами, стилями, скриптами и медиафайлами. Вносите правки в `src` и повторяйте сборку. При следующей сборке содержимое `docs` заменяется.
-
-## GitHub Pages
-
-Сайт публикуется из папки `/docs` ветки `main`. В настройках репозитория выбран источник **Settings → Pages → Deploy from a branch → main → /docs**. Отправляйте обновлённую папку `docs` вместе с исходниками. Задача **Check production build** в GitHub Actions отдельно проверяет установку зависимостей и сборку.
-
 ## Материалы
 
 [Макет каталога в Figma](https://www.figma.com/design/Ii7Eav0ez7rSQvnrWINKCw/?node-id=34-2144) · [Состояния формы в Figma](https://www.figma.com/design/Ii7Eav0ez7rSQvnrWINKCw/?node-id=19-1438) · [Промпты для работы над проектом](PROMPTS.md)
