@@ -1,54 +1,303 @@
-import { useState } from 'react';
-import { PRODUCTS } from './data';
-import RequestForm from './components/RequestForm';
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import Footer from './Footer'
+import RequestForm from './components/RequestForm'
+import products from './products.json'
+import { Catalog, Product } from './Shop'
+import Production from './Production'
+import Workflow from './Workflow'
+import Packaging from './Packaging'
+import useScrollDetails from './useScrollDetails'
 
-export default function App() {
-  const [selectedIds, setSelectedIds] = useState([]);
-  const [requestGoal, setRequestGoal] = useState(null);
-  const [assortment, setAssortment] = useState('Все');
-  const [category, setCategory] = useState('');
-  const [chainsOnly, setChainsOnly] = useState(false);
-  const selectedProducts = PRODUCTS.filter(product => selectedIds.includes(product.id));
-  const filtered = PRODUCTS.filter(product =>
-    (assortment === 'Все' || product.assortment === assortment) &&
-    (!category || product.category === category) && (!chainsOnly || product.partner)
-  );
-  function toggleProduct(id) {
-    setSelectedIds(ids => ids.includes(id) ? ids.filter(item => item !== id) : [...ids, id]);
+const workflow = document.querySelector('#work')
+
+const homeIds = {
+  roll: 8,
+  chicken: 27,
+  salmon: 25,
+  honey: 0,
+  cone: 5,
+  chocolate: 10,
+}
+const cooperationIds = [9, 13, 17, 10, 8, 0, 21, 6, 28, 5, 3]
+const shop = document.body.classList.contains('shop')
+const params = new URLSearchParams(location.search)
+const item = products.find((p) => String(p.id) === params.get('product'))
+const heroPreview = document.body.hasAttribute('data-hero-preview')
+const production = params.has('production') || heroPreview
+const key = 'atele.selection.v2'
+function read() {
+  try {
+    const saved = localStorage.getItem(key)
+    // Keep an old cookie selection, without silently adding either new cheesecake.
+    const ids = saved === null
+      ? JSON.parse(localStorage.getItem('atele.selection') || '[]')
+          .filter((id) => id !== 15)
+          .map((id) => (id === 28 ? 11 : id))
+      : JSON.parse(saved)
+    return [...new Set(ids.filter((i) => Number.isInteger(i) && products[i]))]
+  } catch {
+    return []
   }
-  function resetFilters() { setAssortment('Все'); setCategory(''); setChainsOnly(false); }
+}
+// Bridge the original animated landing pages to the React selection and form.
+function useLanding(ids, toggle, open) {
+  useEffect(() => {
+    if (shop) return
+    document.querySelectorAll('.logos:not(.loop)').forEach((row) => {
+      row.classList.add('loop')
+      for (const logo of [...row.children]) {
+        const copy = logo.cloneNode(true)
+        copy.setAttribute('aria-hidden', 'true')
+        row.append(copy)
+      }
+    })
+    const getId = (b) =>
+      b.hasAttribute('data-add')
+        ? cooperationIds[b.dataset.add]
+        : homeIds[b.dataset.pick]
+    const picks = '[data-pick],[data-add]'
+    if (window.atelier) {
+      window.atelier.isSelected = (id) => ids.includes(homeIds[id])
+      window.atelier.toggle = (id) => toggle(homeIds[id])
+      window.atelier.syncFeatured?.()
+    }
+    document
+      .querySelectorAll('[data-count],.count')
+      .forEach((t) => (t.textContent = ids.length))
+    document.querySelectorAll(picks).forEach((b) => {
+      const id = getId(b)
+      const selected = ids.includes(id)
+      b.setAttribute('aria-pressed', selected)
+      if (!b.classList.contains('treat'))
+        b.textContent = selected ? '✓ В наборе' : '+ Попробовать'
+      if (b.closest('.bests') || b.classList.contains('treat'))
+        b.setAttribute('aria-label', (selected ? 'Убрать из набора' : 'Попробовать') + ' — ' + products[id].name)
+      const article = b.closest('article')
+      article?.querySelectorAll('h3,.plate,.product-img').forEach((t) => {
+        if (!t.closest('a')) {
+          const link = document.createElement('a')
+          link.href = 'shop.html?product=' + id
+          link.style.cssText =
+            'display:contents;color:inherit;text-decoration:none'
+          t.before(link)
+          link.append(t)
+        }
+      })
+    })
+    function click(e) {
+      const b = e.target.closest('button,a')
+      if (!b || b.closest('#root, #site-header, #site-footer')) return
+      if (b.matches(picks)) toggle(getId(b))
+      else if (b.matches('[data-tasting],[data-open="tasting"]'))
+        open('tasting')
+      else if (b.matches('[data-contact]'))
+        open('chain')
+      else if (b.matches('[data-catalog],[data-open="catalog"]'))
+        location.href = 'shop.html?type=' + (b.dataset.catalog || 'all')
+      else return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+    }
+    document.addEventListener('click', click, true)
+    return () => document.removeEventListener('click', click, true)
+  }, [ids])
+}
+// Let page controls take priority where the floating tasting button would sit.
+function useTastingPosition(hasItems) {
+  const trigger = useRef(null)
+  useEffect(() => {
+    if (!hasItems) return
+    const button = trigger.current
+    const phone = matchMedia('(max-width: 599px)')
+    let observer
+    function sync() {
+      observer?.disconnect()
+      if (!phone.matches) {
+        button.removeAttribute('data-obstructed')
+        return
+      }
+      const { top, right, bottom, left } = button.getBoundingClientRect()
+      const margin = [8 - top, right + 8 - innerWidth, bottom + 8 - innerHeight, 8 - left]
+      const overlaps = new Set()
+      observer = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) overlaps.add(target)
+          else overlaps.delete(target)
+        }
+        button.toggleAttribute('data-obstructed', overlaps.size > 0)
+      }, { rootMargin: margin.map(value => value + 'px').join(' ') })
+      const targets = document.querySelectorAll(
+        'main button:not(.day-side, .treat), main input, .partners > *, .day-copy, ' +
+        'main h2, .intro .statement > p, .tile :is(h3, p, small), .inside-label, ' +
+        '#day-heading, .atelier-scene, .footer-action, .footer-columns a, .footer-columns button'
+      )
+      for (const target of targets) observer.observe(target)
+    }
+    // Filtering and expanding the catalog replaces its product buttons.
+    const catalog = document.querySelector('.catalogPage')
+    const changes = new MutationObserver(sync)
+    if (catalog) changes.observe(catalog, { subtree: true, childList: true })
+    window.addEventListener('resize', sync)
+    sync()
+    return () => {
+      observer?.disconnect()
+      changes.disconnect()
+      window.removeEventListener('resize', sync)
+      button.removeAttribute('data-obstructed')
+    }
+  }, [hasItems])
+  return trigger
+}
+function Header({ count, open }) {
+  const [menu, setMenu] = useState(false)
+  const tasting = useTastingPosition(count > 0)
+  const burger = useRef(null)
+  const links = useRef(null)
+  const [compact, setCompact] = useState(() => window.scrollY > 64)
+  useEffect(() => {
+    const sync = () => setCompact(window.scrollY > 64)
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    return () => window.removeEventListener('scroll', sync)
+  }, [])
+  useEffect(() => {
+    if (!menu) return
+    const close = () => setMenu(false)
+    const outside = (event) => {
+      if (!links.current.contains(event.target) && !burger.current.contains(event.target))
+        close()
+    }
+    const escape = (event) => {
+      if (event.key === 'Escape') {
+        close()
+        burger.current.focus()
+      }
+    }
+    const desktop = window.matchMedia('(min-width: 951px)')
+    desktop.addEventListener('change', close)
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', escape)
+    if (burger.current.matches(':focus-visible'))
+      links.current.querySelector('a').focus()
+    return () => {
+      desktop.removeEventListener('change', close)
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [menu])
   return (
-    <div className="page" id="top">
-      <header className="header">
-        <a className="brand" href="#top">Кондитерское <em>ателье</em></a>
-        <nav aria-label="Основная навигация"><a href="#catalog" aria-current="page">Каталог</a><a href="#cooperation">Сотрудничество</a></nav>
-        <button className="button button--dark" onClick={() => setRequestGoal('tasting')}>Дегустация{selectedIds.length > 0 && ` (${selectedIds.length})`}</button>
-      </header>
-      <main className="container" id="catalog">
-        <p className="breadcrumbs"><a href="#top">Главная</a> → Каталог</p>
-        <h1>Наш <em>ассортимент</em></h1>
-        <p className="intro">Сладкое и сытное для вашей витрины. Отметьте, что хотите попробовать, — привезём на бесплатную дегустацию</p>
-        <div className="terms"><span>Цены — после дегустации <details><summary>Почему?</summary><p>Подберём ассортимент и объёмы на дегустации, затем подготовим персональный прайс.</p></details></span><span>Минимальный заказ от 1500 ₽</span><span>Доставка 3 раза в неделю</span></div>
-        <section className="filters" aria-label="Фильтры каталога">
-          <div className="filter-row">{['Все', 'Сладкое', 'Сытное'].map(item => <button key={item} className={`chip ${assortment === item ? 'chip--active' : ''}`} aria-pressed={assortment === item} onClick={() => {setAssortment(item); setCategory('');}}>{item}{item === 'Все' && ` · ${PRODUCTS.length}`}</button>)}</div>
-          <div className="filter-line"><div className="filter-row">{['Торты', 'Пирожные', 'Трайфлы', 'Трубочки', 'Печенье', 'Круассаны', 'Чиабатты'].map(item => <button key={item} className={`chip chip--small ${category === item ? 'chip--active' : ''}`} aria-pressed={category === item} onClick={() => setCategory(category === item ? '' : item)}>{item}</button>)}</div><label className="chain-filter"><input type="checkbox" className="checkbox" checked={chainsOnly} onChange={event => setChainsOnly(event.target.checked)}/>Выбирают сети</label></div>
-          <div className="results"><p aria-live="polite">Показано {filtered.length} из {PRODUCTS.length}</p><button className="link link--muted" onClick={resetFilters}>Сбросить фильтры</button></div>
-        </section>
-        <div className="catalog">
-          {filtered.map(product => <article className={`product ${!category && assortment === 'Все' && !chainsOnly && product.wide ? 'product--wide' : ''}`} key={product.id}>
-            <div className="product__photo"><img src={product.image} alt={product.name} loading="lazy" /></div>
-            <div className="product__info">{product.partner && <p className="product__partner">ВЫБИРАЮТ: <span>{product.partner}</span></p>}
-            <div className="product__heading"><h2>{product.name}</h2><button className={`button button--small ${selectedIds.includes(product.id) ? 'button--dark' : 'button--outline'}`} aria-pressed={selectedIds.includes(product.id)} aria-label={`${selectedIds.includes(product.id) ? 'Убрать из набора' : 'Добавить в набор'}: ${product.name}`} onClick={() => toggleProduct(product.id)}>{selectedIds.includes(product.id) ? '✓ В наборе' : '+ В набор'}</button></div>
-            <p className="product__description">{product.description}</p><p className="product__weight">Вес: {product.weight} · Хранение: {product.storage} сут</p></div>
-          </article>)}
-          {!category && assortment === 'Все' && !chainsOnly && <aside className="custom-card"><p className="eyebrow">Под ваш запрос</p><h2>Нет нужной <em>позиции?</em></h2><p>Разработаем продукт для вашего заведения или сети</p><button className="button button--outline" onClick={() => setRequestGoal('custom')}>Обсудить позицию →</button></aside>}
+    <header className={compact ? 'bar compact' : 'bar'}>
+      <div className="bound">
+        <a className="brand" href={workflow ? '#top' : 'index.html'}>
+          Кондитерское ателье
+        </a>
+        <nav
+          id="site-nav"
+          ref={links}
+          aria-label="Основное меню"
+          className={menu ? 'expanded' : ''}
+          onClick={() => setMenu(false)}
+        >
+          <a href="shop.html">Каталог</a>
+          <a href="shop.html?production">Производство</a>
+          <a href="cooperation.html">Сотрудничество</a>
+          <a className="mobile-only" href="cooperation.html#faq">Частые вопросы</a>
+          <a className="mobile-only" href="tel:+79038475336">+7 (903) 847-53-36</a>
+        </nav>
+        <div className="head-right">
+          <a className="phone" href="tel:+79038475336">
+            +7 (903) 847-53-36
+          </a>
+          <button
+            ref={tasting}
+            className="black"
+            data-empty={count === 0 || undefined}
+            aria-haspopup="dialog"
+            onClick={() => open('tasting')}
+          >
+            Дегустация ({count})
+          </button>
+          <button
+            ref={burger}
+            className="burger"
+            aria-controls="site-nav"
+            aria-expanded={menu}
+            aria-label={menu ? 'Закрыть меню' : 'Открыть меню'}
+            onClick={() => setMenu(!menu)}
+          >
+            <i />
+            <i />
+          </button>
         </div>
-        {filtered.length === 0 && <div className="empty"><h2>Пока ничего не нашлось</h2><p>Попробуйте изменить фильтры или обсудите с нами свою позицию.</p><button className="button button--outline" onClick={resetFilters}>Сбросить фильтры</button></div>}
-        <section className="cooperation" id="cooperation"><h2>Не знаете, что <em>выбрать?</em></h2><div><p>Расскажите о своём заведении. Подскажем, какие позиции подойдут вашей витрине и гостям</p><button className="button button--dark" onClick={() => setRequestGoal('tasting')}>Давайте подберём на дегустации →</button></div></section>
-      </main>
-      <footer className="footer"><div className="container"><div className="footer__top"><a className="brand" href="#top">Кондитерское <em>ателье</em></a><a href="#catalog">Каталог</a><button className="link" onClick={() => setRequestGoal('chain')}>Сотрудничество для сети →</button></div><p className="footer__bottom">© Кондитерское ателье · Учебный проект<span>Демонстрационная форма — данные не отправляются</span></p></div></footer>
-      {selectedIds.length > 0 && <div className="set-bar"><span aria-live="polite">Набор для дегустации · {selectedIds.length}</span><button className="button button--dark" onClick={() => setRequestGoal('tasting')}>Оформить →</button></div>}
-      {requestGoal && <RequestForm initialGoal={requestGoal} products={selectedProducts} onClose={() => setRequestGoal(null)} onSent={() => setSelectedIds([])} />}
-    </div>
-  );
+      </div>
+    </header>
+  )
+}
+export default function App() {
+  const [ids, set] = useState(read),
+    [goal, open] = useState(null)
+  useScrollDetails()
+  useEffect(() => {
+    const restore = () => set(read())
+    window.addEventListener('pageshow', restore)
+    return () => window.removeEventListener('pageshow', restore)
+  }, [])
+  const toggle = (id) =>
+    set((prev) =>
+      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id],
+    )
+  useLanding(ids, toggle, open)
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(ids))
+    } catch {}
+  }, [ids])
+  useEffect(() => {
+    if (shop)
+      document.title =
+        (item?.name || (production ? 'Производство' : 'Каталог')) +
+        ' · Кондитерское ателье'
+  }, [])
+  const actions = { ids, toggle, open }
+  return (
+    <>
+      {createPortal(
+        <Header count={ids.length} open={open} />,
+        document.getElementById('site-header'),
+      )}
+      {workflow && (
+        <>
+          <Workflow target={workflow} />
+          <Packaging />
+        </>
+      )}
+      {shop && (
+        <main>
+          {production ? (
+            <Production {...actions} previewOnly={heroPreview} />
+          ) : item ? (
+            <Product product={item} {...actions} />
+          ) : (
+            <Catalog type={params.get('type')} {...actions} />
+          )}
+        </main>
+      )}
+      {createPortal(<Footer open={open} />, document.getElementById('site-footer'))}
+      {goal && (
+        <RequestForm
+          initialGoal={goal}
+          subject={
+            item && ['question', 'documents'].includes(goal) ? item.name : ''
+          }
+          products={ids.map((i) => products[i])}
+          onRemove={toggle}
+          onClose={() => open(null)}
+          onSent={() => set([])}
+        />
+      )}
+    </>
+  )
 }

@@ -1,60 +1,60 @@
 /* ---------- Основа ---------- */
-* {
+:where(#root) * {
   box-sizing: border-box;
   margin: 0;
 }
 
-body {
+#root {
   font-family: 'Manrope', Arial, sans-serif;
   color: #000;
-  background: #f5f5f5;
+  background: transparent;
 }
 
-button,
-input,
-textarea {
+:where(#root) button,
+:where(#root) input,
+:where(#root) textarea {
   font: inherit;
   color: inherit;
 }
 
-em {
+#root em {
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-weight: 400;
 }
 
 /* ---------- Демо-страница ---------- */
-.page {
+#root .page {
   min-height: 100vh;
   padding-bottom: 120px;
 }
 
-.page__header {
+#root .page__header {
   padding: 24px;
   text-align: center;
   font-weight: 700;
 }
 
-.page__main {
+#root .page__main {
   max-width: 1040px;
   margin: 0 auto;
   padding: 40px 24px;
 }
 
-.catalog {
+#root .catalog {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
   margin-top: 32px;
 }
 
-.product {
+#root .product {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.product__photo {
+#root .product__photo {
   aspect-ratio: 1;
   background: #ebebeb;
   border-radius: 16px;
@@ -63,31 +63,23 @@ em {
   overflow: hidden;
 }
 
-.product__photo img {
+#root .product__photo img {
   width: 80%;
   height: 80%;
   object-fit: contain;
 }
 
-.product__name {
+#root .product__name {
   font-weight: 600;
 }
 
-.product__weight {
+#root .product__weight {
   color: #777;
   font-size: 14px;
 }
 
-.set-bar {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  padding: 0 32px;
-}
-
 /* ---------- Кнопки и ссылки ---------- */
-.button {
+#root .button {
   height: 56px;
   border-radius: 999px;
   border: 1px solid #000;
@@ -100,50 +92,50 @@ em {
   transition: background 0.2s, color 0.2s;
 }
 
-.button--dark {
+#root .button--dark {
   background: #000;
   color: #fff;
 }
 
-.button--dark:hover:not(:disabled) {
+#root .button--dark:hover:not(:disabled) {
   background: #fff;
   color: #000;
 }
 
-.button--outline {
+#root .button--outline {
   background: #fff;
   border-color: #d9d9d9;
 }
 
-.button--outline:hover {
+#root .button--outline:hover {
   background: #000;
   color: #fff;
   border-color: #000;
 }
 
-.button--small {
+#root .button--small {
   height: 40px;
   font-size: 14px;
   margin-top: 4px;
 }
 
-.button--wide {
+#root .button--wide {
   width: 100%;
   margin-top: 24px;
 }
 
-.button--muted,
-.button:disabled {
+#root .button--muted,
+#root .button:disabled {
   background: #d9d9d9;
   border-color: #d9d9d9;
   color: #666;
 }
 
-.button:disabled {
+#root .button:disabled {
   cursor: not-allowed;
 }
 
-.link {
+#root .link {
   background: none;
   border: none;
   padding: 0;
@@ -153,17 +145,17 @@ em {
   color: #000;
 }
 
-.link--back {
+#root .link--back {
   text-decoration: none;
   margin-top: 16px;
 }
 
-.link--muted {
+#root .link--muted {
   color: #777;
 }
 
 /* ---------- Модальное окно ---------- */
-.overlay {
+#root .overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.7);
@@ -174,7 +166,7 @@ em {
   z-index: 10;
 }
 
-.modal {
+#root .modal {
   position: relative;
   width: 600px;
   max-width: 100%;
@@ -193,7 +185,7 @@ em {
   }
 }
 
-.modal__close {
+#root .modal__close {
   position: absolute;
   top: 20px;
   right: 24px;
@@ -205,41 +197,35 @@ em {
 }
 
 /* ---------- Заголовки ---------- */
-.eyebrow {
+#root .eyebrow {
   font-size: 13px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: #555;
 }
 
-.title {
+#root .title {
   font-size: 36px;
   font-weight: 700;
   line-height: 1.15;
   margin-top: 24px;
 }
 
-.title em {
+#root .title em {
   font-size: 38px;
 }
 
-.title--center {
+#root .title--center {
   text-align: center;
 }
 
-.hint {
+#root .hint {
   font-size: 14px;
   color: #777;
   margin-top: 8px;
 }
 
-.hint--center {
-  text-align: center;
-  max-width: 400px;
-  margin: 8px auto 0;
-}
-
-.note {
+#root .note {
   font-size: 13px;
   color: #777;
   text-align: center;
@@ -247,32 +233,32 @@ em {
 }
 
 /* ---------- Шаги ---------- */
-.steps__bars {
+#root .steps__bars {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   margin-top: 12px;
 }
 
-.steps__bar {
+#root .steps__bar {
   height: 3px;
   border-radius: 2px;
   background: #d9d9d9;
 }
 
-.steps__bar--active {
+#root .steps__bar--active {
   background: #000;
 }
 
 /* ---------- Шаг 1: цели ---------- */
-.goals {
+#root .goals {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin-top: 32px;
 }
 
-.goal {
+#root .goal {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -283,22 +269,22 @@ em {
   transition: border-color 0.2s;
 }
 
-.goal:hover {
+#root .goal:hover {
   border-color: #999;
 }
 
-.goal--checked,
-.goal--checked:hover {
+#root .goal--checked,
+#root .goal--checked:hover {
   border: 1.5px solid #000;
 }
 
-.goal__title {
+#root .goal__title {
   display: block;
   font-weight: 600;
   font-size: 17px;
 }
 
-.goal__text {
+#root .goal__text {
   display: block;
   font-size: 14px;
   color: #777;
@@ -306,7 +292,7 @@ em {
 }
 
 /* чекбокс: квадрат, при выборе — чёрный с галочкой */
-.checkbox {
+#root .checkbox {
   appearance: none;
   flex-shrink: 0;
   width: 20px;
@@ -318,19 +304,19 @@ em {
   cursor: pointer;
 }
 
-.checkbox:checked {
+#root .checkbox:checked {
   background: #000;
   border-color: #000;
 }
 
-.checkbox:checked::after {
+#root .checkbox:checked::after {
   content: '✓';
   color: #fff;
   font-size: 13px;
 }
 
 /* ---------- Шаг 1: набор ---------- */
-.set {
+#root .set {
   background: #f4f4f4;
   border-radius: 16px;
   padding: 20px;
@@ -342,13 +328,13 @@ em {
   align-items: flex-start;
 }
 
-.set__head {
+#root .set__head {
   display: flex;
   justify-content: space-between;
   width: 100%;
 }
 
-.set__items {
+#root .set__items {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px 16px;
@@ -356,14 +342,14 @@ em {
   margin-top: 8px;
 }
 
-.set__item {
+#root .set__item {
   display: flex;
   flex-direction: column;
   gap: 4px;
   font-size: 13px;
 }
 
-.set__item img {
+#root .set__item img {
   width: 56px;
   height: 56px;
   object-fit: cover;
@@ -372,31 +358,31 @@ em {
 }
 
 /* ---------- Шаг 2: поля ---------- */
-.fields {
+#root .fields {
   display: flex;
   flex-direction: column;
   gap: 20px;
   margin-top: 32px;
 }
 
-.fields__row {
+#root .fields__row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-.field {
+#root .field {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.field__label {
+#root .field__label {
   font-size: 14px;
   font-weight: 500;
 }
 
-.input {
+#root .input {
   height: 52px;
   padding: 0 16px;
   border: 1px solid #d9d9d9;
@@ -407,35 +393,35 @@ em {
   width: 100%;
 }
 
-textarea.input {
+#root textarea.input {
   height: auto;
   padding: 14px 16px;
   resize: vertical;
 }
 
-.input::placeholder {
+#root .input::placeholder {
   color: #999;
 }
 
-.input:focus {
+#root .input:focus {
   border: 1.5px solid #000;
 }
 
-.input--error {
+#root .input--error {
   border: 1.5px solid #000;
 }
 
-.field__error {
+#root .field__error {
   font-size: 13px;
   text-decoration: underline;
   margin-top: 8px;
 }
 
-.field .field__error {
+#root .field .field__error {
   margin-top: 0;
 }
 
-.consent {
+#root .consent {
   display: flex;
   gap: 12px;
   align-items: flex-start;
@@ -446,7 +432,7 @@ textarea.input {
 }
 
 /* ---------- Загрузка ---------- */
-.spinner {
+#root .spinner {
   width: 18px;
   height: 18px;
   border: 2px solid #666;
@@ -462,7 +448,7 @@ textarea.input {
 }
 
 /* ---------- Заявка отправлена ---------- */
-.success__icon {
+#root .success__icon {
   width: 64px;
   height: 64px;
   margin: 0 auto;
@@ -473,23 +459,23 @@ textarea.input {
   font-size: 30px;
 }
 
-.success .title {
+#root .success .title {
   margin-top: 20px;
 }
 
-.success__subtitle {
+#root .success__subtitle {
   font-weight: 600;
   font-size: 15px;
   margin-top: 32px;
 }
 
-.timeline {
+#root .success__timeline {
   list-style: none;
   padding: 0;
   margin-top: 8px;
 }
 
-.timeline__item {
+#root .timeline__item {
   display: grid;
   grid-template-columns: 40px 1fr auto;
   padding: 14px 0;
@@ -497,34 +483,35 @@ textarea.input {
   font-size: 15px;
 }
 
-.timeline__number {
+#root .timeline__number {
   font-weight: 600;
 }
 
-.timeline__status {
+#root .timeline__status {
   font-size: 13px;
   font-weight: 600;
 }
 
-.timeline__item--later {
+#root .timeline__item--later {
   color: #999;
 }
 
 /* ---------- Телефон ---------- */
 @media (max-width: 560px) {
-  .modal {
+  #root .modal {
     padding: 40px 20px 24px;
   }
 
-  .title {
+  #root .title {
     font-size: 28px;
   }
 
-  .title em {
+  #root .title em {
     font-size: 30px;
   }
 
-  .fields__row {
-    grid-template-columns: 1fr;
+  #root .fields__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: inherit;
   }
 }

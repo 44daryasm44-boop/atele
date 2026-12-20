@@ -1,0 +1,249 @@
+/* На широком экране заголовок остаётся в белой части фотографии. */
+.atelier {
+  font: 500 16px/1.5 Manrope, Arial, sans-serif;
+  letter-spacing: normal;
+  color: #141414;
+  -webkit-font-smoothing: antialiased;
+  --offset-top: clamp(0px, 42svh - 28vw, 11vw);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+  margin-top: var(--offset-top);
+  min-height: max(48.5vw, 100svh - var(--header-full) - var(--offset-top));
+}
+.atelier-copy {
+  position: absolute;
+  inset: clamp(1cqw, 50svh - 28cqw, 3cqw) 0 auto;
+  z-index: 3;
+  text-align: center;
+  pointer-events: none;
+}
+.atelier .atelier-copy h1 {
+  margin: 0;
+  font-size: 6.15cqw;
+  font-weight: 620;
+  line-height: 1.12;
+  letter-spacing: -.053em;
+  white-space: nowrap;
+}
+.atelier-copy h1 span { display: block }
+.shop #root .atelier-copy h1 em {
+  color: #7f0102;
+  letter-spacing: -.025em;
+  display: block;
+  margin-top: .08em;
+  font-size: 1.06em;
+  line-height: 1.22;
+}
+.atelier .atelier-copy .hero-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  margin-top: 2.27cqw;
+  min-height: clamp(48px, 3.94cqw, 66px);
+  padding: 12px clamp(23px, 2.1cqw, 39px);
+  border-radius: 100px;
+  background: #7f0102;
+  color: white;
+  font-size: clamp(14px, 1.04cqw, 18px);
+  line-height: 1.28;
+  font-weight: 600;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.atelier .atelier-copy .hero-btn:hover { background: #560100; color: white }
+.atelier .atelier-copy .hero-btn:focus-visible { outline: 2px solid #7f0102; outline-offset: 5px }
+.atelier-copy .arrow { width: 1em; height: 1.17em; flex: none }
+.atelier .atelier-copy p {
+  width: min(28em, 47cqw);
+  margin: 2.15cqw auto 0;
+  color: #504b49;
+  font-size: max(15px, 1.225cqw);
+  font-weight: 450;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+.atelier-scene {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.atelier-scene svg {
+  display: block;
+  width: 100%;
+  height: clamp(53cqw, 94.5svh, 62.55cqw);
+}
+.hand-area {
+  fill: transparent;
+  pointer-events: fill;
+}
+
+/* На планшете текст находится между руками. На телефоне верх сцены
+   начинается под заголовком, а нижний край стола стыкуется со слайдером. */
+.bench-extension,
+.bench-right,
+.atelier .atelier-compact { display: none }
+
+@media (min-width: 951px) and (max-width: 1170px) and (min-aspect-ratio: 11/10) {
+  .atelier-copy { top: 1.7cqw }
+  .atelier .atelier-copy h1 { font-size: 5.9cqw }
+  .atelier .atelier-copy p { margin-top: 1.8cqw; width: 48cqw; font-size: clamp(13px, 1.77cqw, 15px) }
+  .atelier .atelier-copy .hero-btn { margin-top: 1.8cqw; min-height: 42px }
+}
+@media (min-aspect-ratio: 5/3) and (min-width: 1000px) {
+  .atelier-copy { top: 1cqw }
+  .atelier .atelier-copy h1 { font-size: 5.8cqw }
+  .atelier .atelier-copy p { margin-top: 1.7cqw }
+  .atelier .atelier-copy .hero-btn { margin-top: 1.7cqw }
+}
+@media (min-width: 951px) and (max-aspect-ratio: 11/10) {
+  .atelier { --offset-top: 0px; display: flex; flex-direction: column }
+  .atelier-scene { position: relative; margin-top: auto }
+  .atelier-copy { position: relative; inset: auto; padding-top: clamp(3cqw, 50svh - 47cqw, 10cqw) }
+  .atelier .atelier-copy h1 { font-size: 7.6cqw }
+  .atelier .atelier-copy p { margin-top: 3cqw; width: 58cqw; font-size: max(15px, 1.8cqw) }
+}
+
+@media (max-width: 950px) {
+  .atelier { --offset-top: 0px; min-height: 0; display: grid; grid-template-columns: 100% }
+  .atelier .atelier-copy .atelier-wide { display: none }
+  .atelier .atelier-copy .hero-btn { margin-top: clamp(22px, 3.125cqw, 28px) }
+  /* Если подпись переносится на ещё одну строку, сцена сдвигается вниз.
+     Нижний отступ оставляет свободное место между кнопкой и коржами. */
+  .atelier-scene { position: relative; grid-area: 1 / 1; align-self: end }
+  .atelier-scene svg { height: auto; aspect-ratio: 1586 / 992 }
+  .atelier-copy {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    padding-block: 4.167cqw 25cqw;
+  }
+  .atelier .atelier-copy h1 {
+    font-size: 6.25cqw;
+    line-height: 1.16;
+    letter-spacing: -.042em;
+    font-weight: 600;
+  }
+  .shop #root .atelier-copy h1 em {
+    margin: 0;
+    line-height: 1.2;
+    font-size: 1em;
+    letter-spacing: 0;
+  }
+  .atelier .atelier-copy .atelier-compact {
+    display: block;
+    margin-top: 3.125cqw;
+    width: 59cqw;
+    font-size: clamp(14px, 2.084cqw, 18px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: #4a4440;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .atelier-copy { padding-block: clamp(32px, 5.5svh, 56px) 0 }
+  .atelier .atelier-copy h1 {
+    font-size: clamp(32px, 10.25cqw, 52px);
+    letter-spacing: -.04em;
+  }
+  .shop #root .atelier-copy h1 em {
+    margin-top: .1em;
+    font-size: 1.12em;
+    letter-spacing: -.025em;
+  }
+  .atelier .atelier-copy .atelier-compact {
+    margin-top: clamp(22px, 6cqw, 30px);
+    width: min(87cqw, 23em);
+    color: #625e5c;
+    font-size: clamp(14px, 3.95cqw, 17px);
+  }
+  .atelier-scene { grid-row: 2; width: 125% }
+  .bench-right { display: inline }
+  /* Сдвигаем трубочки и руку вместе, чтобы насадка по-прежнему касалась крема. */
+  .bench-right, .atelier-scene .piping { transform: translateX(-20%) }
+}
+
+@media (min-width: 550px) and (max-width: 950px) and (max-height: 480px) and (min-aspect-ratio: 3/2) {
+  .atelier-copy { padding-block: 1.6cqw 11.6cqw }
+  .atelier .atelier-copy h1 { font-size: 4.2cqw }
+  .shop #root .atelier-copy h1 em { margin-top: 0; font-size: 1.06em }
+  .atelier .atelier-copy .atelier-compact {
+    font-size: clamp(13px, 1.8cqw, 16px);
+    width: 61cqw;
+    line-height: 1.4;
+    margin-top: 1.3cqw;
+  }
+  .atelier .atelier-copy .hero-btn { margin-top: 1.5cqw; min-height: 44px }
+  .atelier-scene { grid-row: 1; width: calc(100% / 1.75) }
+  .atelier-scene svg { overflow: visible }
+  .bench-extension {
+    display: inline;
+    transform-origin: 550px 0;
+    transform: scaleX(4.5);
+  }
+  .bench-right { display: inline }
+  .bench-right, .atelier-scene .piping { transform: translateX(75%) }
+}
+
+/* Точки поворота заданы в координатах исходной фотографии. */
+.dusting .hand-photo { transform-origin: 104px 260px }
+.piping .hand-photo { transform-origin: 1297px 646px }
+
+/* Смещения в координатах фотографии. Мешок опускается к трубочке по диагонали. */
+@keyframes production-hand-in {
+  from { transform: translate(var(--from-x), var(--from-y)) }
+}
+@keyframes production-flour-in {
+  from { opacity: 0 }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .dusting .hand-entry { --from-x: -360px; --from-y: -42px }
+  .piping .hand-entry { --from-x: 330px; --from-y: -92px }
+  .atelier-scene:not(.is-ready) .hand-entry { visibility: hidden }
+  .atelier-scene.is-ready .hand-entry {
+    animation: production-hand-in 950ms cubic-bezier(.2,.7,.25,1) 78ms backwards;
+  }
+  .atelier-scene.is-ready .flour-entry {
+    animation: production-flour-in 280ms var(--entrance) 545ms backwards;
+  }
+}
+
+.atelier .flour { display: none }
+@keyframes production-sift {
+  from { opacity: 0; transform: translate(0, 0) }
+  14%, 72% { opacity: .9 }
+  to { opacity: 0; transform: translate(var(--drift), var(--drop)) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atelier .hero-btn, .atelier-copy .arrow {
+    transition: background .25s, transform .28s cubic-bezier(.2,.7,.25,1);
+  }
+  .atelier .hero-btn:hover .arrow { transform: translateX(4px) }
+  .atelier .hero-btn:active { transform: scale(.973) }
+  .atelier .hand-photo { transition: transform .42s ease-out }
+  .atelier .flour { display: inline; opacity: .78; transition: opacity .3s }
+  .atelier .dusting.engaged .flour { opacity: 1 }
+  .atelier .flour circle {
+    fill: #d3bda1;
+    animation: production-sift var(--duration) cubic-bezier(.36,.05,.72,.56) infinite var(--delay);
+  }
+  .atelier .flour circle:nth-child(3n) { fill: #efdfc6 }
+  .atelier .flour circle:nth-child(4n) { fill: #fffaf0 }
+  .atelier .flour:not(.is-visible) circle { animation-play-state: paused }
+  .dusting.engaged .hand-photo {
+    transform: translate(-5px, -4px) rotate(-2.2deg);
+    transition: transform .48s ease-out;
+    transition: transform .95s linear(0, .4 6%, 1.15 18%, .34 37%, 1.06 55%, .72 69%, 1.03 85%, 1);
+  }
+  .piping.engaged .hand-photo {
+    transform: rotate(2.4deg);
+    transition: transform .62s cubic-bezier(.22,.85,.28,1.35);
+  }
+}

@@ -39,7 +39,7 @@ export default function StepContacts({
         <Field
           label="Заведение"
           autoComplete="organization"
-          placeholder="Название кофейни, ресторана или сети"
+          placeholder="Название заведения"
           value={contacts.venue}
           error={errors.venue}
           onChange={(e) => onChange('venue', e.target.value)}
@@ -73,7 +73,7 @@ export default function StepContacts({
         <Field
           label="Комментарий"
           multiline
-          placeholder="Формат витрины, объёмы, удобные даты"
+          placeholder="Необязательно. Можно указать объёмы и удобные даты"
           value={contacts.comment}
           onChange={(e) => onChange('comment', e.target.value)}
         />
@@ -85,14 +85,10 @@ export default function StepContacts({
           className="checkbox"
           checked={contacts.consent}
           aria-invalid={errors.consent ? true : undefined}
-          aria-describedby={errors.consent ? 'consent-note consent-error' : 'consent-note'}
+          aria-describedby={errors.consent ? 'consent-error' : undefined}
           onChange={(e) => onChange('consent', e.target.checked)}
         />
-        <span>
-          Согласен на обработку персональных данных
-          <br />
-          <span className="consent__note" id="consent-note">Учебная демонстрация: данные не передаются и не сохраняются.</span>
-        </span>
+        <span>Согласен на обработку персональных данных</span>
       </label>
       {errors.consent && <p className="field__error" id="consent-error">{errors.consent}</p>}
 

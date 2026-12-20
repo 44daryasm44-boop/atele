@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <script src="../preview.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Сотрудничество · Кондитерское ателье</title>
+  <meta name="description" content="Десерты и выпечка ручной работы для кофеен, ресторанов и сетей Нижнего Новгорода. Выберите позиции для бесплатной дегустации.">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="hero-motion.css">
+<link rel="stylesheet" href="./header.css?v=5" data-external>
+<link rel="stylesheet" href="./bests.css" data-external>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="heart" viewBox="0 0 20 18"><path fill="currentColor" d="M10 17C8 15 1 11 1 6a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5-7 9-9 11Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#assort">Перейти к ассортименту</a>
+<div id="site-header"></div>
+<main id="start">
+<section class="showcase" aria-labelledby="headline">
+  <div class="stage">
+    <div class="hero-copy">
+      <h1 id="headline"><span>Десерты, за которыми</span><span>к вам <i class="berry-mark" aria-hidden="true"></i> возвращаются</span></h1>
+      <p class="lead">Свежие десерты и выпечка для кофеен и сетей Нижнего Новгорода. Сначала — бесплатная дегустация.</p>
+      <button data-open="tasting" class="btn primary hero-btn">Заказать дегустацию <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div class="treats" role="group" aria-label="Выберите десерты для дегустации">
+      <button class="treat twist" data-add="6"><img fetchpriority="high" src="img/berry.webp" alt="Слойка с ягодами"><span>Слойка с ягодами</span></button>
+      <button class="treat croissant" data-add="10"><img fetchpriority="high" src="img/glaze.webp" alt="Круассан кремчиз"><span>Круассан кремчиз</span></button>
+      <button class="treat cup" data-add="3"><picture><source media="(max-width:950px)" srcset="img/home/chocolate.webp"><img fetchpriority="high" src="img/choco-cup.webp" alt="Трайфл «Три шоколада»"></picture><span>Три шоколада</span></button>
+      <button class="treat slice" data-add="8"><img fetchpriority="high" src="img/chocolate.webp" alt="Шоколадный чизкейк"><span>Шоколадный чизкейк</span></button>
+      <button class="treat med" data-add="5"><img fetchpriority="high" src="img/honey.webp" alt="Медовик классический"><span>Медовик</span></button>
+    </div>
+    <div class="bits" aria-hidden="true">
+      <i class="piece crumb-1"></i><i class="piece almond-1"></i><i class="piece red-1"></i>
+      <i class="piece crumb-2"></i><i class="piece almond-2"></i><i class="piece red-2"></i>
+      <i class="piece flake"></i>
+    </div>
+  </div>
+</section>
+
+<section class="intro" aria-label="О производстве">
+  <div class="statement"><p>Свежие десерты и выпечка для кофеен, ресторанов и сетей Нижнего Новгорода с 2015 года.<br> <em>Сначала бесплатная дегустация — потом решение</em></p></div>
+  <div class="partners wrap"><p>С нами работают</p>
+    <div class="logos">
+      <img src="img/logo0.webp" alt="Додо Пицца"><img src="img/logo1.webp" alt="Яндекс Лавка"><img src="img/logo2.webp" alt="Coffee Like"><img src="img/logo3.webp" alt="obed.store"><img src="img/logo4.webp" alt="Самокат">
+    </div>
+  </div>
+</section>
+<section class="facts wrap" id="production" aria-label="Ателье в цифрах">
+  <div><em>4 700</em><img src="img/glaze.webp" alt=""><span>изделий в неделю</span></div>
+  <div><em>≈ 50</em><img src="img/choco-cup.webp" alt=""><span>кофеен</span></div>
+  <div><em>30+</em><img src="img/honey.webp" alt=""><span>позиций</span></div>
+  <div><span>с</span> <em>2015</em><img src="img/horns.webp" alt=""><span>только B2B</span></div>
+</section>
+<section class="favorites bests block" id="assort">
+  <div class="heading-row"><h2>Что <em>любят покупатели</em></h2><button class="plain" data-open="catalog">Весь каталог <span aria-hidden="true">→</span></button></div>
+  <div class="products" id="hits"></div>
+  <p class="note">Доля лайков в Яндекс Лавке за 22 недели, апрель — сентябрь 2026. С этих позиций удобно начать витрину.</p>
+</section>
+<section id="calc" class="block">
+  <h2>Сколько приносит<br><em>одна витрина</em></h2>
+  <div class="slider"><input id="amount" type="range" min="5" max="40" step="1" value="20" aria-label="Порций в день" aria-controls="slip">
+    <div class="ticks" aria-hidden="true"></div>
+    <label for="amount"><output id="quantity">20</output> <span id="servings">порций</span> в день</label>
+  </div>
+  <div class="tilt">
+    <div id="receipt">
+      <div class="receipt-back"></div>
+      <div class="paper" id="slip">
+        <div class="receipt-brand">Кондитерское <em>ателье</em></div>
+        <p>Нижний Новгород<br>Пример расчёта для кофейни</p>
+        <div class="money serial"><span>чек № <span id="check-num">0020</span></span><i></i><span>13.12 &nbsp;10:15</span></div>
+        <hr>
+        <div class="money"><span>порций в день</span><i></i><span id="portions">20</span></div>
+        <div class="money"><span>закупка порции</span><i></i><span>120 ₽</span></div>
+        <div class="money"><span>цена на витрине</span><i></i><span>250 ₽</span></div>
+        <div class="money"><span>остаётся с порции</span><i></i><span>130 ₽</span></div>
+        <hr>
+        <div class="money"><span>в день</span><i></i><span id="daily">2 600 ₽</span></div>
+        <div class="money"><span>дней в месяце</span><i></i><span>× 30</span></div>
+        <hr class="double">
+        <div class="money total"><span>итого в месяц</span><output id="monthly" for="amount" aria-live="polite">78 000 ₽</output></div>
+        <div class="small-print">Без учёта списаний и других расходов</div>
+      </div>
+      <svg class="clip" viewBox="0 0 38 114" aria-hidden="true"><defs><linearGradient id="steel"><stop stop-color="#44433f"/><stop offset=".45" stop-color="#fafafa"/><stop offset="1" stop-color="#696865"/></linearGradient></defs><path d="M7 39V19C7 1 31 1 31 19V94C31 111 11 111 11 94V32C11 20 24 20 24 32V83" stroke="#484744" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M7 39V19C7 1 31 1 31 19V94C31 111 11 111 11 94V32C11 20 24 20 24 32V83" stroke="url(#steel)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+</section>
+<section id="terms" class="block wrap">
+  <h2>Поставки <em>без сбоев</em></h2>
+  <div class="schedule">
+    <div class="cal-toolbar"><button id="prev" aria-label="Предыдущий месяц"><svg class="arrow"><use href="#arrow"/></svg></button><strong id="month" aria-live="polite"></strong><button id="next" aria-label="Следующий месяц"><svg class="arrow"><use href="#arrow"/></svg></button>
+      <span class="blue"><span>★</span> 99% — уровень сервиса в Яндекс Лавке</span>
+    </div>
+    <div class="week" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+    <div class="days" id="days"></div>
+    <div class="cal-note">
+      <div class="legend"><span>Поставка утром</span><span>Заказ до 14:00</span></div>
+      <p id="date-detail" aria-live="polite">Минимальный заказ — 1 500 ₽. Хранение от 3 до 7 суток при +2…+6 °C. Объём можно менять к каждой поставке.</p>
+    </div>
+  </div>
+</section>
+<section id="docs" class="block wrap">
+  <h2>Всё для <em>проверок</em></h2>
+  <div class="files">
+    <button data-open="doc"><span>01</span><strong>Декларации и сертификаты</strong><small>Декларации соответствия и сертификаты на продукцию</small><svg class="arrow"><use href="#arrow"/></svg></button>
+    <button data-open="doc"><span>02</span><strong>Лабораторные исследования</strong><small>Результаты исследований продукции пришлём по запросу</small><svg class="arrow"><use href="#arrow"/></svg></button>
+    <button data-open="doc"><span>03</span><strong>Этикетка, аллергены, КБЖУ</strong><small>Состав, вес и срок хранения указаны на упаковке. Аллергены и КБЖУ — в карточке позиции</small><svg class="arrow"><use href="#arrow"/></svg></button>
+  </div>
+  <button data-open="documents" class="text-btn">Запросить документы <svg class="arrow"><use href="#arrow"/></svg></button>
+</section>
+<section id="trust" class="block">
+  <div class="wrap">
+    <div class="quote" aria-hidden="true">“</div>
+    <blockquote>Работаем с «Кондитерским ателье» больше трёх лет. За это время ни разу не остались с пустой витриной: поставки приходят по графику, а если нужно поменять объём — договариваемся за один звонок. Трубочки с белковым кремом и трайфлы у нас уходят первыми.</blockquote>
+    <div class="by"><img src="img/coffee.webp" alt="Coffee Like" width="64" height="64"><p><b>Управляющий кофейней</b><br>Coffee Like, партнёр больше 3 лет</p></div>
+    <div class="rings"><div class="stat"><div class="meter" data-percent="100"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="84"/><circle pathLength="100" cx="90" cy="90" r="84"/></svg><em>100%</em></div><b>партнёров работают<br>с нами больше 3 лет</b><small>Самые давние — с 2020 года</small></div>
+      <div class="stat"><div class="meter" data-percent="87"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="84"/><circle pathLength="100" cx="90" cy="90" r="84"/></svg><em>87%</em></div><b>покупателей Яндекс Лавки<br>ставят лайк</b><small>Средняя доля за 22 недели,<br>апрель — сентябрь 2026</small></div>
+    </div>
+  </div>
+</section>
+<section id="format" class="block"><h2 class="wrap">Подстроимся под вашу <em>концепцию</em></h2>
+  <div class="duo">
+    <figure>
+      <img src="img/chef.webp" alt="Кондитер готовит начинку в цехе" loading="lazy" decoding="async">
+      <video src="clips/croissant.mp4" preload="none" muted playsinline disablepictureinpicture aria-hidden="true"></video>
+      <figcaption><h3>Позиция под запрос</h3><p>Разработаем десерт или выпечку под ваше меню. Подберём вкус, вес и подачу.</p></figcaption>
+      <button class="watch" type="button" aria-label="Посмотреть, как готовят круассаны" aria-pressed="false"></button>
+    </figure>
+    <figure>
+      <img src="img/box.webp" alt="Коробка с выпечкой и порционными десертами" loading="lazy" decoding="async">
+      <video src="clips/showcase.mp4" preload="none" muted playsinline disablepictureinpicture aria-hidden="true"></video>
+      <figcaption><h3>Формат поставки</h3><p>Порции уже упакованы и готовы к выкладке.</p></figcaption>
+      <button class="watch" type="button" aria-label="Рассмотреть витрину с десертами" aria-pressed="false"></button>
+    </figure>
+  </div>
+</section>
+<section class="block wrap" id="steps">
+  <h2>От заявки до витрины — <em>около недели</em></h2>
+  <p>Сначала пробуете — потом решаете</p>
+  <ol class="timeline">
+    <li><em>День 1</em><i></i><h3>Заявка</h3><p>Ответим, как только получим заявку</p></li>
+    <li><em>1–3 дня</em><i></i><h3>Дегустация</h3><p>Привезём образцы бесплатно</p></li>
+    <li><em>После дегустации</em><i></i><h3>Прайс и подбор</h3><p>Пришлём прайс и соберём ассортимент под вашу витрину</p></li>
+    <li><em>1 день</em><i></i><h3>Договор</h3><p>Зафиксируем условия и график поставок</p></li>
+    <li><em>Через 3–5 дней</em><i><img src="img/corner.webp" alt=""></i><h3>Первая поставка</h3><p>Привезём заказ от 1 500 ₽</p></li>
+  </ol>
+  <button data-open="tasting" class="btn primary">Оставить заявку</button>
+</section>
+<section id="faq" class="block wrap">
+  <div><h2>Частые<br><em>вопросы</em></h2><p>Не нашли ответ? Позвоните<br><a href="tel:+79038475336">+7 (903) 847-53-36</a></p></div>
+  <div id="qa"></div>
+</section>
+<section id="try" class="block">
+  <div class="cups" aria-hidden="true"><img src="img/cup1.webp" alt=""><img src="img/cup2.webp" alt=""><img src="img/cup3.webp" alt=""></div>
+  <div class="invitation"><h2>Сначала <em>попробуйте</em></h2><p>Привезём бесплатные образцы.<br>Позиции можно заранее выбрать в каталоге.</p><div class="actions"><button class="primary btn" data-open="tasting">Заказать дегустацию</button><button class="btn outline" data-open="question">Задать вопрос</button></div></div>
+</section>
+</main>
+<div id="site-footer"></div>
+<dialog id="panel" aria-labelledby="panel-title"><div class="dialog-body"><button class="close" aria-label="Закрыть" type="button"></button><div id="panel-content"></div></div></dialog>
+<script src="app.js?v=4"></script>
+</body></html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <title>Фото пока нет</title>
+  <rect width="640" height="640" fill="#f2efec"/>
+  <g fill="none" stroke="#84776e" stroke-width="4" stroke-linejoin="round">
+    <path d="M274 266h18l10-15h36l10 15h18q12 0 12 12v54q0 12-12 12h-92q-12 0-12-12v-54q0-12 12-12z"/>
+    <circle cx="320" cy="304" r="23"/>
+  </g>
+  <text x="320" y="406" fill="#655c56" font-family="Arial, sans-serif" font-size="32" text-anchor="middle">Фото пока нет</text>
+</svg>

@@ -1,0 +1,185 @@
+.packaging {
+  --pack-offset: calc(var(--header-compact, 72px) + 16px);
+  scroll-margin-top: var(--pack-offset);
+  overflow: clip;
+  container-type: inline-size;
+  --pack-size: min(100cqw, 1872px, max(620px, (100svh - var(--pack-offset) - 16px) * 1.63));
+}
+
+.packaging .pack-stage button:focus-visible {
+  outline-color: #3e3a37;
+}
+
+.pack-writing,
+.pack-note,
+.pack-note svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pack-writing {
+  z-index: 4;
+  color: #3d332b;
+}
+
+.pack-note[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.pack-note svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pack-arrows-mobile {
+  display: none;
+}
+
+.pack-note p {
+  position: absolute;
+  translate: -50% -50%;
+  font: 400 min(3.05cqw, 54px)/1.46 var(--script);
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.pack-note p:first-of-type {
+  left: 26%;
+  top: 21%;
+  width: 40%;
+  rotate: -5deg;
+}
+
+.pack-note p:last-of-type {
+  left: 79.5%;
+  top: 86.5%;
+  width: 28%;
+  rotate: 3deg;
+  font-size: min(2.85cqw, 50px);
+}
+
+@media (width > 700px) {
+  .packaging {
+    display: grid;
+    aspect-ratio: auto;
+  }
+
+  .packaging h2,
+  .pack-writing {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+
+  /* The annotations define the height. The carousel spans the viewport. */
+  .pack-writing {
+    position: relative;
+    width: var(--pack-size);
+    aspect-ratio: 1440 / 940;
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+}
+
+@media (max-width: 700px) {
+  .packaging {
+    --pack-size: 100cqw;
+    --pack-heading: max(100px, 24vw);
+    height: calc(var(--pack-heading) + 92vw);
+  }
+
+  .packaging .pack-stage {
+    inset: calc(var(--pack-heading) + 7vw) 0 21vw;
+  }
+
+  .pack-writing {
+    top: var(--pack-heading);
+  }
+
+  .pack-note .pack-arrows-mobile {
+    display: block;
+    /* Scale the original 390 × 472 drawing with the photos. */
+    width: 66.25%;
+    height: 80vw;
+    top: -9vw;
+    left: 16.875%;
+    stroke-width: 2;
+  }
+
+  .pack-arrows-wide {
+    display: none;
+  }
+
+  .pack-note p:first-of-type {
+    left: 43%;
+    top: 6%;
+    width: 78%;
+    font-size: 6.1cqw;
+  }
+
+  .pack-note p:last-of-type {
+    left: 56%;
+    top: 84%;
+    width: 69%;
+    font-size: 5.85cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packaging,
+  .packaging * {
+    transition-property: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pack-writing {
+    /* Begin as the photo settles. Both arrows must finish before the text. */
+    --pen-start: max(0ms, var(--pack-duration, 900ms) - 220ms);
+    --pen-duration: 450ms;
+    --pen-gap: 70ms;
+    --text-start: calc(var(--pen-start) + var(--pen-duration) + var(--pen-gap));
+  }
+
+  /* Hide the old notes before resetting the pen. Rapid clicks cancel the
+     pending transitions, so no timer can reveal a discarded slide. */
+  .pack-note[aria-hidden="true"] {
+    transition: opacity 135ms linear, visibility 0s 135ms;
+  }
+
+  .pack-note path {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.05;
+    transition: stroke-dashoffset 0s 135ms;
+  }
+
+  .pack-note p {
+    opacity: 0;
+    transition: opacity 0s 135ms;
+  }
+
+  .pack-writing[data-visible="true"] .pack-note[aria-hidden="false"] path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--pen-duration) linear var(--pen-start);
+  }
+
+  .pack-writing[data-visible="true"] .pack-note[aria-hidden="false"] path + path {
+    transition-delay: calc(var(--pen-start) + var(--pen-gap));
+  }
+
+  .pack-writing[data-visible="true"] .pack-note[aria-hidden="false"] p {
+    opacity: 1;
+    transition: opacity 275ms cubic-bezier(0.23, 1, 0.32, 1) var(--text-start);
+  }
+
+  .pack-writing[data-visible="true"] .pack-note[aria-hidden="false"] p + p {
+    transition-delay: calc(var(--text-start) + var(--pen-gap));
+  }
+}

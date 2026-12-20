@@ -1,0 +1,330 @@
+.shop .day .day-side {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  touch-action: manipulation;
+}
+.shop .day .day-prev {
+  left: 0;
+}
+.shop .day .day-next {
+  right: 0;
+}
+.shop .day .day-side:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+.shop .day .bound {
+  position: relative;
+  pointer-events: none;
+}
+.shop .day .day-toggle,
+.shop .day .day-timeline {
+  pointer-events: auto;
+}
+.shop .day .day-toggle {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff85;
+  border-radius: 50%;
+  padding: 0;
+  background: #0002;
+  color: white;
+}
+.shop .day .day-toggle:hover {
+  color: #151515;
+  background: white;
+}
+.shop .day .day-copy {
+  padding-top: 40px;
+}
+.shop .day .day-copy h2 {
+  margin-bottom: clamp(14px, 2vw, 32px);
+}
+.shop .day .day-timeline button {
+  position: relative;
+  min-height: 44px;
+  color: white;
+}
+.shop .day .day-timeline button:focus-visible,
+.shop .day .day-toggle:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+@media (max-width: 1260px) {
+  .shop .day .bound .day-timeline {
+    align-items: start;
+  }
+  .shop .day .day-timeline button span {
+    display: block;
+    margin-top: 5px;
+  }
+}
+.shop .day .day-timeline button .day-short { display: none }
+@media (max-width: 950px) {
+  .shop main .day .bound {
+    width: 90.625%;
+    min-height: clamp(560px, 83.33vw, 710px);
+    padding-block: 38px 48px;
+  }
+  .shop .day .day-toggle { top: 30px }
+  .shop .day .day-copy h2 { margin-bottom: 8px; font-size: 34px }
+  .shop .day .day-copy p { font-size: 16px; line-height: 1.5 }
+  .shop .day .bound .day-timeline {
+    grid-template-columns: repeat(5, minmax(max-content, 1fr));
+    margin-top: 36px;
+    gap: 4px;
+  }
+  .shop .day .day-timeline button {
+    white-space: nowrap;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 500;
+    padding: 7px 0 0;
+  }
+  .shop .day .day-timeline button .day-title { display: none }
+  .shop .day .day-timeline button .day-short {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+@media (max-width: 599px) {
+  .shop main .day .bound {
+    width: calc(100% - 32px);
+    min-height: clamp(458px, 140vw, 620px);
+    padding-block: 28px;
+  }
+  .shop main .day::before {
+    background: linear-gradient(#0006, transparent 26%, transparent 36%, #0009 70%, #000d);
+  }
+  .shop .day h3 { font-size: 16px }
+  .shop .day .day-toggle { top: 17px }
+  .shop #root .day .day-copy em { font-size: 34px }
+  .shop .day .day-copy h2 { font-size: clamp(26px, 7.5vw, 34px); margin-block: 6px 10px }
+  .shop .day .day-copy p {
+    min-height: 3em;
+    max-width: 22em;
+    text-wrap: balance;
+    font-size: 15px;
+    letter-spacing: -.015em;
+  }
+  .shop .day .bound .day-timeline { margin-top: 24px }
+  .shop .day .day-timeline button,
+  .shop .day .day-timeline button .day-short {
+    font-size: clamp(12px, 3.2vw, 14px);
+    letter-spacing: -.025em;
+  }
+  .shop .day > img { object-position: 64% center }
+  .shop .day > img:first-of-type { object-position: 70% center }
+  .shop .day > img:nth-of-type(2) { object-position: 52% center }
+}
+@media (min-width: 550px) and (max-width: 950px) and (max-height: 480px) and (min-aspect-ratio: 3/2) {
+  .shop main .day .bound {
+    width: calc(100% - 2 * var(--header-edge));
+    margin-inline: auto;
+    min-height: max(250px, 100svh - var(--header-compact));
+    padding-block: 18px 12px;
+  }
+  .shop .day .day-toggle { top: 8px }
+  .shop .day .day-copy { padding-top: 12px }
+  .shop #root .day .day-copy em { font-size: 26px }
+  .shop .day .day-copy h2 { font-size: 26px; margin-block: 4px }
+  .shop .day .day-copy p { font-size: 14px; min-height: 0; max-width: none }
+  .shop .day .bound .day-timeline { margin-top: 18px }
+}
+
+.shop main .hands {
+  padding: clamp(96px, min(12vw, 21svh), 216px) 4vw
+    clamp(60px, min(7vw, 12svh), 128px);
+}
+.shop .hands h2 {
+  font-size: clamp(min(9vw, 54px), 5.556vw, 104px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.56;
+  margin-bottom: clamp(28px, 2.7vw, 48px);
+}
+.shop .hands h2 img {
+  width: 1.32em;
+  height: 1.32em;
+  margin-inline: 0.06em;
+}
+.shop .hands p {
+  font-size: clamp(15px, 1.25vw, 22px);
+  text-wrap: balance;
+}
+@media (max-width: 460px) {
+  .shop .hands p {
+    max-width: 20em;
+    margin-inline: auto;
+  }
+}
+.shop #root .quality h2 em {
+  color: var(--wine);
+  font-size: 1.03em;
+}
+.shop .quality button p {
+  text-wrap: balance;
+}
+@media (max-width: 599px) {
+  .shop main .hands { padding: 64px 16px 24px }
+  .shop .hands h2 {
+    font-size: 8.3vw;
+    margin-bottom: 20px;
+  }
+  .shop .hands p {
+    max-width: 23em;
+    margin-inline: auto;
+  }
+  .shop .hands p br { display: none }
+  .shop main .story > div { padding-top: 32px }
+  .shop main .story h2 {
+    font-size: clamp(28px, 8.25vw, 38px);
+    line-height: 1.18;
+    width: 10em;
+    max-width: 100%;
+    text-wrap: balance;
+    margin-bottom: 28px;
+  }
+  .shop #root .story h2 em { font-size: 1.04em; line-height: 1.65 }
+  .shop main .story figure { width: min(100% - 8px, 106svh); margin-bottom: 12px }
+  .shop .story figcaption { left: 6%; font-size: 12px }
+  .shop .story h3 { margin-bottom: 6px }
+  .shop main .quality button {
+    grid-template-columns: 44px 1fr auto;
+    row-gap: 6px;
+  }
+  .shop .quality button[aria-pressed='false']::after {
+    content: '';
+    grid-area: 1 / 3;
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translate(-4px, -2px) rotate(45deg);
+  }
+  .shop .quality button strong { font-size: 17px; font-weight: 600 }
+  .shop main .quality button p { grid-column: 2 / -1; font-size: 15px; text-wrap: pretty }
+  .shop .ingredients > p { font-size: 15px; text-wrap: balance }
+  .shop .ingredients article > a { padding-block: 16px }
+  .shop main .ingredients article > div { padding: clamp(16px, 5vw, 24px) }
+  .shop .ingredients article h3 { font-size: 20px; letter-spacing: -.035em }
+  .shop .ingredients .pill { width: 100% }
+  .shop main .range > div { display: grid; gap: 24px }
+  .shop main .range a {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 8px;
+  }
+  .shop main .range img { grid-area: 1 / 1 / 3 / 2; align-self: center; margin: 0 }
+  .shop .range a:last-child img { grid-column: 2 }
+  .shop .range a h2 { align-self: end; margin: 0; font-size: clamp(26px, 7.2vw, 34px) }
+  .shop .range a p { font-size: clamp(14px, 3.8vw, 16px); text-wrap: pretty }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Trim the empty edges of the centered scene without changing its scroll distance. */
+  .shop main .story {
+    --panel-height: min(
+      100svh,
+      calc(min(37vw, 391px) + min(19.6vw, 16.8svh) + 300px)
+    );
+    height: calc(180svh + var(--panel-height));
+  }
+  .shop main .story > div {
+    top: calc((100svh - var(--panel-height)) / 2);
+    height: var(--panel-height);
+  }
+  @media (max-width: 680px) {
+    .shop main .story {
+      height: calc(120svh + var(--panel-height));
+    }
+  }
+  .shop .day .day-copy:not([data-entrance]),
+  .shop .quality button p {
+    animation: production-appear 420ms ease-out;
+  }
+  .shop .day .day-timeline[data-running='true'] [aria-pressed='true'] {
+    border-color: #ffffff70;
+  }
+  .shop .day .day-timeline[data-running='true'] [aria-pressed='true']::before {
+    content: '';
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 2px;
+    background: white;
+    transform-origin: left;
+    animation: day-progress var(--day-interval) linear both;
+  }
+  .shop .quality button {
+    transition: color 220ms, border-color 220ms;
+  }
+  @media (min-width: 1051px) {
+    .shop .quality button {
+      --expand-time: 300ms;
+      transition:
+        color 220ms,
+        border-color 220ms,
+        flex-grow var(--expand-time) cubic-bezier(0.22, 0.74, 0.18, 1);
+    }
+    .shop .quality button p {
+      animation: production-appear 180ms ease-out var(--expand-time) backwards;
+    }
+  }
+  .shop .ingredients article {
+    transition:
+      transform 450ms ease-out,
+      box-shadow 450ms ease-out;
+  }
+  .shop .ingredients article:focus-within {
+    transform: translateY(-4px);
+  }
+  @media (hover: hover) {
+    .shop .ingredients article:hover {
+      transform: perspective(1050px) translateY(-6px) rotateY(-2deg);
+      box-shadow: 0 16px 38px #40211112;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .shop .ingredients article > a img {
+      animation: trifle-float linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes production-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes day-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes trifle-float {
+  from {
+    transform: translateY(3%) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-3%) rotate(3deg);
+  }
+}
+.shop .range a:hover {
+  color: inherit;
+}

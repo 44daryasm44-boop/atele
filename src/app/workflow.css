@@ -1,0 +1,123 @@
+#work {
+  height: 390svh;
+}
+.work-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+.work-stage > * {
+  grid-area: 1/1;
+}
+.work-intro {
+  text-align: center;
+}
+.work-intro h2 {
+  font-size: clamp(36px, 6.94vw, 130px);
+}
+.work-stage ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: min(84vw, 74svh, clamp(460px, 40.44vw, 756px));
+  display: grid;
+  pointer-events: none;
+  container-type: inline-size;
+}
+.work-stage li {
+  grid-area: 1/1;
+  display: grid;
+  min-width: 0;
+  transform: translate(var(--x), calc(var(--y) + var(--rise, 1) * 102svh))
+    rotate(var(--tilt));
+}
+.work-paper {
+  background:
+    linear-gradient(105deg, #fff4, #fffa 27%, #fff2 66%, #fff7),
+    #faf9f6 url('../static/img/paper.png') repeat 0 0 / 59px 59px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7.69%;
+  min-height: 81.73cqw;
+  border: 1px solid #14141424;
+  box-shadow:
+    0 16px 40px #14141414,
+    0 1px 3px #14141408;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-stage li[data-front] {
+    pointer-events: auto;
+  }
+  .work-paper {
+    pointer-events: none;
+    transform-origin: 50% 20%;
+    transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .work-stage li:hover .work-paper {
+    transition-duration: 160ms;
+  }
+}
+.work-stage li em {
+  font-size: 18.9cqw;
+  line-height: 1.15;
+}
+.work-stage li h3 {
+  font-size: max(19px, 5.77cqw);
+}
+.work-stage li p {
+  font-size: max(15px, 4.33cqw);
+  line-height: 1.5;
+  text-wrap: balance;
+  color: #6b6b6b;
+  margin-top: 2.9cqw;
+}
+@media (max-width: 700px) {
+  .work-intro h2 {
+    font-size: 9vw;
+  }
+  .work-paper {
+    min-height: 90cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 450px) {
+  #work,
+  .work-stage {
+    height: auto;
+  }
+  .work-stage {
+    position: relative;
+    display: block;
+    padding: 48px 0;
+  }
+  .work-stage ol {
+    width: min(89%, 1280px);
+    margin: 40px auto 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+    pointer-events: auto;
+  }
+  .work-stage li {
+    grid-area: auto;
+    transform: none;
+  }
+  .work-paper {
+    min-height: 0;
+    padding: 24px;
+    gap: 24px;
+  }
+  .work-stage li em {
+    font-size: 48px;
+  }
+  .work-stage li h3 {
+    font-size: 22px;
+  }
+  .work-stage li p {
+    font-size: 16px;
+    margin-top: 10px;
+  }
+}

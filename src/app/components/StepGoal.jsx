@@ -1,8 +1,17 @@
-import Steps from './Steps';
-import { GOALS } from '../data';
-import { pluralPositions } from '../utils';
-export default function StepGoal({ goals, onToggleGoal, products, onEditSet, onNext }) {
-  const canGoNext = goals.length > 0;
+import Steps from './Steps'
+import { GOALS } from '../data'
+import { pluralPositions } from '../utils'
+export default function StepGoal({
+  initialGoal,
+  subject,
+  onRemove,
+  goals,
+  onToggleGoal,
+  products,
+  onEditSet,
+  onNext,
+}) {
+  const canGoNext = goals.length > 0
 
   return (
     <>
@@ -14,23 +23,30 @@ export default function StepGoal({ goals, onToggleGoal, products, onEditSet, onN
       <p className="hint">Можно выбрать несколько</p>
 
       <div className="goals">
-        {GOALS.map((goal) => {
-          const isChecked = goals.includes(goal.id);
-          return (
-            <label key={goal.id} className={isChecked ? 'goal goal--checked' : 'goal'}>
-              <input
-                type="checkbox"
-                className="checkbox"
-                checked={isChecked}
-                onChange={() => onToggleGoal(goal.id)}
-              />
-              <span>
-                <span className="goal__title">{goal.title}</span>
-                <span className="goal__text">{goal.text}</span>
-              </span>
-            </label>
-          );
-        })}
+        {GOALS.filter((g) => !g.contextual || g.id === initialGoal).map(
+          (goal) => {
+            const isChecked = goals.includes(goal.id)
+            return (
+              <label
+                key={goal.id}
+                className={isChecked ? 'goal goal--checked' : 'goal'}
+              >
+                <input
+                  type="checkbox"
+                  className="checkbox"
+                  checked={isChecked}
+                  onChange={() => onToggleGoal(goal.id)}
+                />
+                <span>
+                  <span className="goal__title">{goal.title}</span>
+                  <span className="goal__text">
+                    {goal.contextual ? subject : goal.text}
+                  </span>
+                </span>
+              </label>
+            )
+          },
+        )}
       </div>
       {products.length > 0 ? (
         <div className="set">
@@ -43,8 +59,14 @@ export default function StepGoal({ goals, onToggleGoal, products, onEditSet, onN
           <div className="set__items">
             {products.map((product) => (
               <div className="set__item" key={product.id}>
-                <img src={product.image} alt="" />
+                <img src={product.preview || product.image} alt="" />
                 <span>{product.name}</span>
+                <button
+                  aria-label={'Убрать ' + product.name}
+                  onClick={() => onRemove(product.id)}
+                >
+                  ×
+                </button>
               </div>
             ))}
           </div>
@@ -58,10 +80,14 @@ export default function StepGoal({ goals, onToggleGoal, products, onEditSet, onN
         </div>
       )}
 
-      <button className="button button--dark button--wide" onClick={onNext} disabled={!canGoNext}>
+      <button
+        className="button button--dark button--wide"
+        onClick={onNext}
+        disabled={!canGoNext}
+      >
         Далее →
       </button>
       {!canGoNext && <p className="note">Выберите хотя бы один пункт</p>}
     </>
-  );
+  )
 }

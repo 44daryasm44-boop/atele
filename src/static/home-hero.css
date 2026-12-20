@@ -1,0 +1,122 @@
+/* Мобильный и планшетный слайды используют общую точку отсчёта
+   в центре десерта. Отступы под навигацию не зависят от высоты окна. */
+@media (max-width: 950px) {
+  .hero {
+    --edge: var(--header-edge);
+    --center: calc(70px + 35vw);
+    --title-y: calc(var(--center) - 7vw);
+    --signature-y: calc(var(--center) + 3vw);
+    height: calc(var(--center) + 35vw + 83px);
+    min-height: 0;
+  }
+  .hero .since {
+    top: 26px; right: var(--edge);
+    font-size: 16px; font-weight: 400; line-height: 1.35;
+    letter-spacing: -.016em; color: #625e5c;
+  }
+  .hero .composition { --unit: .0986vw; --word: 7.94vw; --hand: 5.6vw }
+  .hero .composition.chicken { --word: 6.85vw; --hand: 4.65vw }
+  .hero .composition.chocolate { --word: 6.45vw }
+  .hero .dish {
+    top: var(--center); left: 49.5%;
+  }
+  .hero .detail { display: none }
+  .hero .ingredient {
+    left: calc(50% + var(--mx) * .06944vw);
+    top: calc(var(--center) + var(--my) * .106vw);
+    width: calc(var(--w) * .078vw);
+  }
+  .hero .dish.roll { rotate: 0deg; width: 50.8vw }
+  .hero .roll .ingredient { display: none }
+  .hero .roll [data-accent] {
+    display: block; rotate: 0deg; z-index: 1;
+    top: calc(var(--center) + var(--dy)); left: var(--cx);
+    width: var(--size); aspect-ratio: 1;
+  }
+  .hero .roll [data-accent] img { height: 100%; object-fit: contain }
+  .hero .roll [data-accent="berry-left"] { --cx: 19%; --dy: -24.5vw; --size: 12.35vw }
+  .hero .roll [data-accent="berry-low"] { --cx: 77%; --dy: 22.5vw; --size: 8.75vw }
+  .hero .roll [data-accent="berry-right"] { --cx: 81.5%; --dy: -26vw; --size: 9.5vw }
+  .hero .roll [data-accent="meringue"] { --cx: 14%; --dy: 15.5vw; --size: 9vw }
+  .hero .roll [data-accent="cream"] { --cx: 31.25%; --dy: 18vw; --size: 8vw }
+  .hero .roll [data-accent="almond-top"] { --cx: 36.5%; --dy: -33vw; --size: 5vw }
+  .hero .roll [data-accent="almond-right"] { --cx: 91.5%; --dy: 9vw; --size: 5vw }
+  .hero .composition .pair .hero-copy {
+    top: var(--title-y); letter-spacing: -.02em;
+    font-weight: 600; font-size: var(--word); line-height: 1.25;
+    color: #151515;
+  }
+  .hero .composition .pair .hero-copy.left { left: var(--edge) }
+  .hero .composition .pair .hero-copy.right { right: var(--edge) }
+  .hero .composition .hero-copy.hand,
+  .hero .composition .pair .hero-copy.calligraphy {
+    top: var(--signature-y); right: var(--edge); rotate: none;
+    color: #840400; font-size: var(--hand); font-weight: 400;
+    letter-spacing: normal; line-height: 1.8;
+  }
+  .hero .composition .pair .hero-copy.calligraphy { top: var(--title-y); font-size: 7.5vw }
+  .hero-dir { top: calc(var(--center) - 16.7vw); width: 44px; height: 44px }
+  .hero-dir svg { width: 21px; height: 21px }
+  .hero-dir.prev { left: calc(var(--edge) - 6px) }
+  .hero-dir.next { right: calc(var(--edge) - 6px) }
+  .crunch-zone { top: var(--center); width: 46%; height: 47vw; --x: 0 }
+  .bite { height: 38px; font-size: 14px; padding-inline: 16px }
+  .hero .hero-bottom {
+    width: calc(100% - var(--edge) * 2); bottom: 54px;
+    grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr);
+    gap: 8px; align-items: center;
+  }
+  .hero .featured { gap: 8px; font-size: clamp(13px, 2.084vw, 16px); line-height: 1.25; max-width: 100% }
+  .hero .pluss { border: 0; width: 32px; justify-items: start; font-size: 24px }
+  .hero .featured:hover .pluss, .hero .featured[aria-pressed=true] .pluss { color: var(--red); background: transparent }
+  .hero .pagination { position: relative; justify-self: center }
+  .hero #hero-index button { width: 32px }
+  .hero #hero-index button::before, .hero #hero-index i { left: 3px; right: 3px }
+  .hero #hero-index button::before { background: #e4dedb }
+  .hero #hero-index button[aria-current=true]::before { background: #840400 }
+  .hero .startstop { position: absolute; left: 100%; width: 36px }
+  .hero .startstop svg { width: 13px; height: 13px }
+  .hero .hero-cta {
+    width: min(230px, 100%); height: 48px; padding: 0 10px;
+    font-size: 13px; font-weight: 500; letter-spacing: -.016em; gap: 0;
+  }
+  .hero .hero-cta .free { display: none }
+}
+@media (min-width: 600px) and (max-width: 725px) {
+  .hero .startstop { top: 70%; left: calc(50% - 18px) }
+  .hero .featured { gap: 2px }
+  .hero .featured .pluss { width: 17px }
+}
+@media (max-width: 599px) {
+  .hero {
+    /* На высоких телефонах распределяем запас над десертом и под ним. */
+    --extra: clamp(0px, 100svh - 68.733vw - 555px, 105px);
+    --center: calc(clamp(68px, 11svh, 85px) + 34.733vw + var(--extra) * .5);
+    --title-y: calc(var(--center) - 2.7vw);
+    --signature-y: calc(var(--center) + 8vw);
+    height: calc(var(--center) + 34vw + 221px + var(--extra) * .5);
+  }
+  .hero .since { font-size: 14px; line-height: 1.5; letter-spacing: 0 }
+  .hero .composition { --word: 7.733vw; --hand: 6.133vw }
+  .hero .composition .pair .hero-copy { line-height: 1.38 }
+  .hero .roll [data-accent="almond-right"] { display: none }
+  .hero .roll [data-accent="berry-left"] { --dy: -25vw }
+  .hero .roll [data-accent="berry-right"] { --dy: -26.5vw }
+  .hero .roll [data-accent="berry-low"] { --dy: 22vw }
+  .hero .roll [data-accent="cream"] { --dy: 18.75vw }
+  .hero .roll [data-accent="almond-top"] { --dy: -33.5vw }
+  .hero-dir { top: calc(100% - 173px); z-index: 12 }
+  .hero .hero-bottom { bottom: 38px; display: flex; flex-direction: column; gap: 0 }
+  .hero .featured {
+    max-width: calc(100% - 84px); min-height: 44px;
+    text-align: center; justify-content: center; letter-spacing: -.02em;
+    font-size: clamp(13px, 4vw, 16px); gap: 4px;
+  }
+  .hero .featured:not([aria-pressed="true"]) .pluss { display: none }
+  .hero .featured .pluss { width: 18px; font-size: 18px }
+  .hero .pagination { margin-top: -4px; margin-bottom: 21px }
+  .hero .hero-cta { width: 100%; height: 52px; border-radius: 24px; font-size: 14px; letter-spacing: 0 }
+  .hero .startstop { left: calc(100% + 6px) }
+  .partners { padding-top: 26px }
+  .partners p { margin-bottom: 12px }
+}

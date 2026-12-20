@@ -7,13 +7,9 @@ export default function Success({ onClose }) {
       <h2 id="request-title" className="title title--center">
         Заявка <em>отправлена</em>
       </h2>
-      <p className="hint hint--center">
-        Ответим в течение часа, чтобы согласовать дату бесплатной дегустации.
-        <span className="demo-note">Это демонстрация: данные никуда не отправляются.</span>
-      </p>
 
       <p className="success__subtitle">Что будет дальше</p>
-      <ol className="timeline">
+      <ol className="success__timeline">
         {NEXT_STEPS.map((name, index) => {
           let status = '';
           if (index === 0) status = '✓ готово';
