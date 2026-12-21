@@ -64,6 +64,53 @@ function Card({ p, wide, ...actions }) {
     </article>
   )
 }
+function Recommendations() {
+  const drag = useRef(null)
+
+  function startDrag(e) {
+    drag.current = null
+    // Touch and trackpad gestures use the browser's native scrolling.
+    if (e.pointerType !== 'mouse' || e.button !== 0) return
+    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft, moved: false }
+  }
+
+  function moveDrag(e) {
+    const start = drag.current
+    if (!start || e.pointerType !== 'mouse' || !(e.buttons & 1)) return
+    const dx = e.clientX - start.x
+    if (!start.moved) {
+      if (Math.abs(dx) < 6) return
+      start.moved = true
+      e.currentTarget.setPointerCapture(e.pointerId)
+    }
+    e.currentTarget.scrollLeft = start.left - dx
+  }
+
+  function clearDrag() {
+    drag.current = null
+  }
+
+  return (
+    <div
+      className="ribbon"
+      onPointerDown={startDrag}
+      onPointerMove={moveDrag}
+      onPointerCancel={clearDrag}
+      onPointerLeave={clearDrag}
+      onClickCapture={(e) => {
+        if (e.detail && drag.current?.moved) e.preventDefault()
+        clearDrag()
+      }}
+    >
+      {[0, 25, 10, 26, 8, 5, 9, 13, 12, 17, 27, 6, 7].map((i) => (
+        <a draggable={false} href={'?product=' + i} key={i}>
+          <img draggable={false} loading="lazy" alt="" src={list[i].preview || list[i].image} />
+          {list[i].name}
+        </a>
+      ))}
+    </div>
+  )
+}
 function Try({ open, recommend }) {
   return (
     <section className={'try ' + (recommend ? '' : 'bound')}>
@@ -71,22 +118,7 @@ function Try({ open, recommend }) {
         {recommend ? 'Не знаете, ' : 'Сначала '}
         <em>{recommend ? 'что выбрать?' : 'попробуйте'}</em>
       </h2>
-      {recommend && (
-        <div className="ribbon">
-          <div>
-            {[0, 1].map((n) => (
-              <div key={n} aria-hidden={!!n}>
-                {[0, 25, 10, 26, 8, 5, 9, 13, 12, 17, 27, 6, 7].map((i) => (
-                  <a tabIndex={n ? -1 : 0} href={'?product=' + i} key={i}>
-                    <img loading="lazy" alt="" src={list[i].preview || list[i].image} />
-                    {list[i].name}
-                  </a>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      {recommend && <Recommendations />}
       {recommend ? (
         <div className="offer">
           <div>

@@ -44,14 +44,36 @@ function read() {
 function useLanding(ids, toggle, open) {
   useEffect(() => {
     if (shop) return
-    document.querySelectorAll('.logos:not(.loop)').forEach((row) => {
-      row.classList.add('loop')
-      for (const logo of [...row.children]) {
-        const copy = logo.cloneNode(true)
-        copy.setAttribute('aria-hidden', 'true')
-        row.append(copy)
+    // Only the moving mobile strip needs a second set of logos.
+    const loop = matchMedia('(max-width: 680px) and (prefers-reduced-motion: no-preference)')
+    const rows = document.querySelectorAll('.logos')
+    const copies = []
+    function stopLoop() {
+      for (const copy of copies) copy.remove()
+      copies.length = 0
+      for (const row of rows) row.classList.remove('loop')
+    }
+    function syncLogos() {
+      if (!loop.matches) return stopLoop()
+      for (const row of rows) {
+        row.classList.add('loop')
+        for (const logo of [...row.children]) {
+          const copy = logo.cloneNode(true)
+          copy.setAttribute('aria-hidden', 'true')
+          row.append(copy)
+          copies.push(copy)
+        }
       }
-    })
+    }
+    syncLogos()
+    loop.addEventListener('change', syncLogos)
+    return () => {
+      loop.removeEventListener('change', syncLogos)
+      stopLoop()
+    }
+  }, [])
+  useEffect(() => {
+    if (shop) return
     const getId = (b) =>
       b.hasAttribute('data-add')
         ? cooperationIds[b.dataset.add]

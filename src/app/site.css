@@ -266,34 +266,37 @@
   margin-top: 22px;
 }
 .shop .ribbon {
-  width: 100vw;
-}
-.shop .ribbon > div,
-.shop .ribbon > div > div {
   display: flex;
-  width: max-content;
+  width: 100%;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  user-select: none;
+  cursor: grab;
 }
-.shop .ribbon > div {
-  animation: roll 55s linear infinite;
+.shop .ribbon::-webkit-scrollbar {
+  display: none;
 }
-.shop .ribbon:hover > div,
-.shop .ribbon:focus-within > div {
-  animation-play-state: paused;
+.shop .ribbon:active {
+  cursor: grabbing;
 }
 .shop .ribbon a {
-  width: clamp(154px, 19vw, 288px);
-  margin-right: 24px;
+  flex: 0 0 clamp(154px, 19vw, 288px);
+  min-width: 0;
+  cursor: inherit;
   text-align: left;
   font-weight: 650;
+}
+.shop .ribbon a:last-child {
+  margin-right: var(--edge);
+}
+.shop .ribbon a:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: -2px;
 }
 .shop .ribbon img {
   border-radius: 14px;
   margin-bottom: 12px;
-}
-@keyframes roll {
-  to {
-    transform: translateX(-50%);
-  }
 }
 .shop .detail {
   font-size: 16px;
@@ -969,28 +972,6 @@
     transform: translateX(-740px);
   }
 }
-@media (min-width: 681px) {
-  .logos.loop > [aria-hidden='true'] {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  body .logos.loop {
-    overflow: auto;
-  }
-  body .logos.loop > * {
-    animation: none;
-  }
-}
-@media (min-width: 681px) {
-  .partners .logos.loop div:nth-child(5) img {
-    height: 49%;
-    object-fit: cover;
-  }
-  .networks .logos.loop div:nth-child(5) img {
-    height: 16%;
-  }
-}
 .shop .day button {
   overflow-wrap: anywhere;
 }
@@ -1197,23 +1178,6 @@
   border: 0;
   padding-right: 0;
   text-align: left;
-}
-.shop .try .ribbon {
-  mask-image: linear-gradient(90deg, #000 90%, transparent);
-  overflow: hidden;
-  width: 100%;
-}
-@media (prefers-reduced-motion: reduce) {
-  .shop .try .ribbon {
-    overflow-x: auto;
-    mask-image: none;
-  }
-  .shop .ribbon > div {
-    animation: none;
-  }
-  .shop .ribbon [aria-hidden='true'] {
-    display: none;
-  }
 }
 .shop .offer {
   display: grid;
