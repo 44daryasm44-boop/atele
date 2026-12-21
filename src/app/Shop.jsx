@@ -213,7 +213,7 @@ export function Catalog({ type, ...actions }) {
         </div>
         <div className="result" aria-live="polite">
           Показано {shown.length} из {list.length}
-          {(!all || tags.length > 0) && (
+          {tags.length > 0 && (
             <button onClick={() => select('Все')}>Сбросить всё ×</button>
           )}
         </div>
